@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Release script tests
+        run: node --test scripts/register.test.mjs
+      - name: Every theme is valid JSON and listed
+        run: |
+          node -e "
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          for (const theme of manifest.contributes.themes) JSON.parse(fs.readFileSync(theme.path, 'utf8'));
+          console.log(manifest.contributes.themes.length + ' themes read');"
+      - name: Build the package
+        run: node build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/*.loogext
+          retention-days: 7
