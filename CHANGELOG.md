@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- The extension now lives in its own repository and is registered from there; the themes did not change.
+
 ## 0.1.2
 
 - Removed the upper bound from the supported Loog version range; the extension itself did not change.
