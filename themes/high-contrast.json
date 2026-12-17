@@ -58,6 +58,7 @@
     "comment": "#9ca3af",
     "number": "#ffab5e",
     "property": "#d2a8ff",
+    "constant": "#a9f6ff",
     "constant.builtin": "#ff7edb",
     "variable.builtin": "#ff7edb",
     "constructor": "#ffd60a",
